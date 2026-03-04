@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-Inspired Stopwatch — Next-generation precision timing for athletes and professionals. Features 3D dial, lap analytics, voice control, and smart AI feedback." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>STOPWATCH — Professional Stopwatch</title>
+
+  <!-- Favicons (inline SVG via data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱</text></svg>" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Particle Layer -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen" role="status" aria-label="Loading ChronoAI">
+    <div style="font-family:'Orbitron',sans-serif;font-size:1.2rem;font-weight:700;
+                background:linear-gradient(135deg,#6c63ff,#43e8d8);
+                -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+                background-clip:text;letter-spacing:3px;">
+      CHRONO<span style="-webkit-text-fill-color:var(--accent-3)">AI</span>
+    </div>
+    <div class="load-dots" aria-hidden="true">
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+      <div class="load-dot"></div>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app">
+
+    <!-- ── HEADER ── -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⏱</div>
+        <span class="brand-text">STOPWATCH</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeBtn" class="icon-btn" title="Toggle Theme (T)" aria-label="Toggle theme">
+          <span class="icon-label">🌙</span>
+        </button>
+        <button id="soundBtn" class="icon-btn active" title="Toggle Sound (S)" aria-label="Toggle sound">
+          <span class="icon-label">🔊</span>
+        </button>
+        <button id="voiceBtn" class="icon-btn" title="Voice Control (V)" aria-label="Toggle voice control">
+          <span class="icon-label">🎙</span>
+        </button>
+        <button id="historyBtn" class="icon-btn" title="Session History" aria-label="View session history">
+          <span class="icon-label">📋</span>
+        </button>
+        <button id="shortcutsBtn" class="icon-btn" title="Keyboard Shortcuts" aria-label="View keyboard shortcuts">
+          <span class="icon-label">⌨️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main>
+
+      <!-- ── TIMER DIAL ── -->
+      <section class="timer-section glass-card" aria-label="Timer display">
+        <div class="dial-wrapper" role="img" aria-label="3D circular timer dial">
+          <!-- Decorative halos -->
+          <div class="dial-halo-outer" aria-hidden="true"></div>
+          <div class="dial-halo-inner" aria-hidden="true"></div>
+
+          <!-- SVG Dial -->
+          <svg id="dialSvg" class="dial-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <!-- Dark theme gradient -->
+              <linearGradient id="gradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="#6c63ff"/>
+                <stop offset="100%" stop-color="#43e8d8"/>
+              </linearGradient>
+              <!-- Light theme gradient -->
+              <linearGradient id="gradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="#5b54e8"/>
+                <stop offset="100%" stop-color="#12bfad"/>
+              </linearGradient>
+              <!-- Neon theme gradient -->
+              <linearGradient id="gradNeon" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="#00c8ff"/>
+                <stop offset="50%"  stop-color="#bf00ff"/>
+                <stop offset="100%" stop-color="#00ff9d"/>
+              </linearGradient>
+              <filter id="glowFilter">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Track ring -->
+            <circle class="dial-track" cx="130" cy="130" r="110"/>
+
+            <!-- Progress arc — starts at top (−90°) -->
+            <circle
+              id="dialProgress"
+              class="dial-progress"
+              cx="130" cy="130" r="110"
+              stroke="url(#gradDark)"
+              filter="url(#glowFilter)"
+              stroke-dasharray="691.15"
+              stroke-dashoffset="691.15"
+            />
+
+            <!-- Tick marks -->
+            <g opacity="0.25" stroke="currentColor" stroke-width="1.5">
+              <!-- 12 major ticks (every 5 s) -->
+              <line x1="130" y1="12"  x2="130" y2="26"  transform="rotate(0   130 130)"/>
+              <line x1="130" y1="12"  x2="130" y2="26"  transform="rotate(30  130 130)"/>
+              <line x1="130" y1="12"  x2="130" y2="26"  transform="rotate(60  130 130)"/>
+              <line x1="130" y1="12"  x2="130" y2="26"  transform="rotate(90  130 130)"/>
+              <line x1="130" y1="12"  x2="130" y2="26"  transform="rotate(120 130 130)"/>
+              <line x1="130" y1="12"  x2="130" y2="26"  transform="rotate(150 130 130)"/>
+              <line x1="130" y1="12"  x2="130" y2="26"  transform="rotate(180 130 130)"/>
+              <line x1="130" y1="12"  x2="130" y2="26"  transform="rotate(210 130 130)"/>
+              <line x1="130" y1="12"  x2="130" y2="26"  transform="rotate(240 130 130)"/>
+              <line x1="130" y1="12"  x2="130" y2="26"  transform="rotate(270 130 130)"/>
+              <line x1="130" y1="12"  x2="130" y2="26"  transform="rotate(300 130 130)"/>
+              <line x1="130" y1="12"  x2="130" y2="26"  transform="rotate(330 130 130)"/>
+            </g>
+
+            <!-- Glowing dot at progress tip -->
+            <circle id="dialDot" r="6" cx="130" cy="20" fill="url(#gradDark)" filter="url(#glowFilter)" opacity="0.9"/>
+          </svg>
+
+          <!-- Centre content -->
+          <div class="dial-center">
+            <span id="timerMain" class="timer-display" aria-live="polite" aria-atomic="true">00:00</span>
+            <span id="timerMs"   class="timer-ms">.000</span>
+            <span id="timerStateLabel" class="timer-state-label">READY</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CONTROLS ── -->
+      <section class="controls-section glass-card" aria-label="Timer controls">
+        <div class="controls-grid">
+          <button id="startBtn" class="btn btn-primary" aria-label="Start timer">
+            <span>▶</span><span>Start</span><span class="btn-key">SPC</span>
+          </button>
+          <button id="lapBtn" class="btn btn-neutral" disabled aria-label="Record lap">
+            <span>🏁</span><span>Lap</span><span class="btn-key">L</span>
+          </button>
+          <button id="resetBtn" class="btn btn-neutral" disabled aria-label="Reset timer">
+            <span>↺</span><span>Reset</span><span class="btn-key">R</span>
+          </button>
+          <button id="exportBtn" class="btn btn-neutral" aria-label="Export laps to CSV">
+            <span>📥</span><span>Export</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ── AI FEEDBACK BAR ── -->
+      <section class="feedback-section anim-feedbackIn" aria-label="AI performance feedback" aria-live="polite">
+        <span id="feedbackIcon" class="feedback-icon" aria-hidden="true">🏁</span>
+        <p id="feedbackText">Ready to track your performance. Hit 'Lap' to mark splits.</p>
+      </section>
+
+      <!-- ── LAPS PANEL ── -->
+      <section class="laps-section glass-card" aria-label="Lap times">
+        <div class="laps-header">
+          <h2 class="section-title">Laps</h2>
+          <span id="lapsCountBadge" class="laps-count-badge" aria-live="polite">0</span>
+          <button id="clearLapsBtn" class="btn btn-neutral" aria-label="Clear all laps">Clear</button>
+        </div>
+
+        <!-- Quick summary -->
+        <div class="laps-summary" aria-label="Lap summary stats">
+          <div class="summary-stat">
+            <div class="summary-stat-label">Avg</div>
+            <div id="statAvg" class="summary-stat-value">--:--</div>
+          </div>
+          <div class="summary-stat">
+            <div class="summary-stat-label">Best</div>
+            <div id="statBest" class="summary-stat-value">--:--</div>
+          </div>
+          <div class="summary-stat">
+            <div class="summary-stat-label">Worst</div>
+            <div id="statWorst" class="summary-stat-value">--:--</div>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div id="lapsEmpty" class="laps-empty" aria-hidden="false">
+          <span class="laps-empty-icon">🏃</span>
+          <p class="laps-empty-text">Start the timer and press <strong>L</strong><br>to record your first lap</p>
+        </div>
+
+        <!-- Lap list -->
+        <ul id="lapList" aria-label="Recorded laps"></ul>
+      </section>
+
+      <!-- ── ANALYTICS ── -->
+      <section id="analyticsSection" class="analytics-section glass-card" aria-label="Performance analytics">
+        <div class="analytics-header">
+          <h2 class="section-title">Analytics</h2>
+          <button id="analyticsToggle" class="btn btn-neutral" style="font-size:.75rem;padding:6px 14px;border-radius:10px;">Hide</button>
+        </div>
+
+        <div class="analytics-stats">
+          <div class="stat-card" aria-label="Total time">
+            <div class="stat-icon" aria-hidden="true">⏱</div>
+            <div class="stat-label">Total Time</div>
+            <div id="statTotal" class="stat-value">--:--</div>
+          </div>
+          <div class="stat-card" aria-label="Average lap">
+            <div class="stat-icon" aria-hidden="true">📊</div>
+            <div class="stat-label">Avg Lap</div>
+            <div id="statAnalyticsAvg" class="stat-value">--:--</div>
+          </div>
+          <div class="stat-card" aria-label="Fastest lap">
+            <div class="stat-icon" aria-hidden="true">🚀</div>
+            <div class="stat-label">Fastest</div>
+            <div id="statAnalyticsFast" class="stat-value">--:--</div>
+          </div>
+          <div class="stat-card" aria-label="Lap count">
+            <div class="stat-icon" aria-hidden="true">🏁</div>
+            <div class="stat-label">Laps</div>
+            <div id="statAnalyticsCount" class="stat-value">0</div>
+          </div>
+        </div>
+
+        <canvas id="analyticsChart" height="160" aria-label="Lap time trend chart"></canvas>
+      </section>
+
+    </main><!-- /main -->
+
+    <!-- ── FOOTER ── -->
+    <footer>
+      <span>Made with</span>
+      <span>❤️</span>
+      <span>by</span>
+      <span class="footer-badge">ChronoAI</span>
+      <span>·</span>
+      <span>Built for athletes &amp; professionals</span>
+    </footer>
+
+  </div><!-- /app -->
+
+  <!-- ── TOAST CONTAINER ── -->
+  <div id="toastContainer" class="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- ── KEYBOARD SHORTCUTS MODAL ── -->
+  <div id="shortcutsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+    <div class="modal">
+      <h2 id="shortcutsTitle" class="modal-title">⌨ SHORTCUTS</h2>
+      <ul class="shortcut-list">
+        <li class="shortcut-item">
+          <span class="shortcut-label">Start / Pause / Resume</span>
+          <kbd class="key-badge">SPACE</kbd>
+        </li>
+        <li class="shortcut-item">
+          <span class="shortcut-label">Record Lap</span>
+          <kbd class="key-badge">L</kbd>
+        </li>
+        <li class="shortcut-item">
+          <span class="shortcut-label">Reset</span>
+          <kbd class="key-badge">R</kbd>
+        </li>
+        <li class="shortcut-item">
+          <span class="shortcut-label">Cycle Theme</span>
+          <kbd class="key-badge">T</kbd>
+        </li>
+        <li class="shortcut-item">
+          <span class="shortcut-label">Toggle Sound</span>
+          <kbd class="key-badge">S</kbd>
+        </li>
+        <li class="shortcut-item">
+          <span class="shortcut-label">Toggle Voice</span>
+          <kbd class="key-badge">V</kbd>
+        </li>
+        <li class="shortcut-item">
+          <span class="shortcut-label">Close Modal</span>
+          <kbd class="key-badge">ESC</kbd>
+        </li>
+      </ul>
+      <br/>
+      <button id="closeShortcutsBtn" class="btn btn-neutral" style="width:100%;justify-content:center;">Close</button>
+    </div>
+  </div>
+
+  <!-- ── HISTORY DRAWER ── -->
+  <aside id="historyDrawer" class="history-drawer" role="complementary" aria-label="Session history">
+    <div class="history-header">
+      <h2 class="history-title">📋 HISTORY</h2>
+      <button id="closeHistoryBtn" class="icon-btn" aria-label="Close history">✕</button>
+    </div>
+    <ul id="historyList" aria-label="Saved sessions"></ul>
+  </aside>
+
+  <!-- ── SCRIPTS ── -->
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Inline: keep dialDot rotating with progress -->
+  <script>
+    // Animate the dot on the dial tip to follow the arc
+    (function() {
+      const dot = document.getElementById('dialDot');
+      const CIRC = 2 * Math.PI * 110; // matches r=110
+      function updateDot() {
+        const prog = document.getElementById('dialProgress');
+        if (!prog || !dot) return;
+        const offset = parseFloat(prog.style.strokeDashoffset || CIRC);
+        const fraction = 1 - offset / CIRC;
+        const angle = fraction * 360 - 90; // -90 = top
+        const rad = angle * Math.PI / 180;
+        const cx = 130 + 110 * Math.cos(rad);
+        const cy = 130 + 110 * Math.sin(rad);
+        dot.setAttribute('cx', cx.toFixed(2));
+        dot.setAttribute('cy', cy.toFixed(2));
+        requestAnimationFrame(updateDot);
+      }
+      updateDot();
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1131 @@
+/* ============================================================
+   MAIN STYLESHEET — Glassmorphism + Neumorphism Hybrid
+   ============================================================ */
+
+/* ---- Google Fonts ---- */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;900&display=swap');
+
+/* ---- Reset & Box Sizing ---- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- Root / HTML ---- */
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+    position: relative;
+}
+
+/* ---- Particle Canvas ---- */
+#particleCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ---- Gradient Overlay ---- */
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(108, 99, 255, 0.12) 0%, transparent 70%);
+    transition: background 0.6s ease;
+}
+
+[data-theme="light"] .bg-overlay {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(91, 84, 232, 0.08) 0%, transparent 70%);
+}
+
+[data-theme="neon"] .bg-overlay {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0, 200, 255, 0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(191, 0, 255, 0.1) 0%, transparent 60%);
+}
+
+/* ---- Layout Container ---- */
+#app {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 8px;
+    gap: 12px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent-gradient);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: var(--btn-primary-shadow);
+}
+
+.brand-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ---- Icon Buttons (header) ---- */
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--glass-border);
+    background: var(--bg-card);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--text-secondary);
+    transition: all 0.25s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    outline: none;
+}
+
+.icon-btn:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-1);
+    color: var(--accent-1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.icon-btn.active {
+    background: var(--btn-primary-bg);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: var(--btn-primary-shadow);
+}
+
+[data-theme="neon"] .icon-btn.active {
+    animation: neonPulse 2s ease infinite;
+}
+
+/* ---- Voice indicator dot ---- */
+#voiceBtn.listening::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    background: #ff4e7a;
+    border-radius: 50%;
+    animation: voicePulse 1s ease infinite;
+}
+
+/* ============================================================
+   MAIN CONTENT GRID
+   ============================================================ */
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    gap: 24px;
+    align-items: start;
+    padding-bottom: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+@media (min-width: 900px) {
+    main {
+        grid-template-columns: 1fr 380px;
+        grid-template-areas:
+            "timer   laps"
+            "controls laps"
+            "feedback laps"
+            "analytics analytics";
+    }
+
+    .timer-section {
+        grid-area: timer;
+    }
+
+    .controls-section {
+        grid-area: controls;
+    }
+
+    .feedback-section {
+        grid-area: feedback;
+    }
+
+    .laps-section {
+        grid-area: laps;
+    }
+
+    .analytics-section {
+        grid-area: analytics;
+    }
+}
+
+/* ============================================================
+   GLASS CARD MIXIN
+   ============================================================ */
+.glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--glass-shadow);
+    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-card:hover {
+    background: var(--bg-card-hover);
+}
+
+/* ============================================================
+   TIMER SECTION
+   ============================================================ */
+.timer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 24px;
+}
+
+/* ---- Circular Dial ---- */
+.dial-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 24px;
+}
+
+@media (min-width: 480px) {
+    .dial-wrapper {
+        width: 320px;
+        height: 320px;
+    }
+}
+
+.dial-svg {
+    width: 100%;
+    height: 100%;
+    animation: dialGlow 3s ease-in-out infinite;
+    transition: filter 0.5s ease;
+}
+
+.dial-track {
+    fill: none;
+    stroke: var(--timer-track);
+    stroke-width: 10;
+    transition: stroke 0.5s ease;
+}
+
+.dial-progress {
+    fill: none;
+    stroke-width: 10;
+    stroke-linecap: round;
+    transform-origin: center;
+    transform: rotate(-90deg);
+    transition: stroke-dashoffset 0.1s linear, stroke 0.5s ease;
+}
+
+/* Outer decorative halo */
+.dial-halo-outer {
+    position: absolute;
+    inset: -16px;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    animation: haloSpin 12s linear infinite;
+}
+
+.dial-halo-inner {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.06);
+    animation: haloSpinReverse 8s linear infinite;
+}
+
+/* Tick markers */
+.dial-ticks {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+}
+
+/* Centre content */
+.dial-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.timer-display {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+    transition: color 0.5s ease, font-size 0.3s ease;
+    line-height: 1;
+    user-select: none;
+}
+
+@media (min-width: 480px) {
+    .timer-display {
+        font-size: 2.6rem;
+    }
+}
+
+.timer-ms {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    letter-spacing: 3px;
+}
+
+.timer-state-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ============================================================
+   CONTROLS SECTION
+   ============================================================ */
+.controls-section {
+    padding: 24px;
+}
+
+.controls-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* ---- Primary Action Button ---- */
+.btn {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 16px;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    outline: none;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Ripple */
+.btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(0);
+    animation: rippleExpand 0.6s linear;
+    pointer-events: none;
+}
+
+.btn-primary {
+    background: var(--btn-primary-bg);
+    color: #fff;
+    padding: 14px 32px;
+    font-size: 1rem;
+    box-shadow: var(--btn-primary-shadow);
+    min-width: 120px;
+    justify-content: center;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 30px rgba(108, 99, 255, 0.55);
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
+.btn-danger {
+    background: var(--btn-danger-bg);
+    color: #fff;
+    padding: 14px 24px;
+    font-size: 1rem;
+    box-shadow: 0 4px 20px rgba(255, 78, 122, 0.35);
+    justify-content: center;
+}
+
+.btn-danger:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 30px rgba(255, 78, 122, 0.55);
+}
+
+.btn-danger:active {
+    transform: scale(0.97);
+}
+
+.btn-neutral {
+    background: var(--btn-neutral-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    padding: 14px 20px;
+    font-size: 0.9rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    justify-content: center;
+}
+
+.btn-neutral:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-1);
+    color: var(--accent-1);
+    transform: translateY(-2px);
+}
+
+.btn-neutral:active {
+    transform: scale(0.97);
+}
+
+.btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Keyboard shortcut badge  */
+.btn-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    padding: 2px 5px;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+/* ============================================================
+   FEEDBACK BAR
+   ============================================================ */
+.feedback-section {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--feedback-bg);
+    border: 1px solid var(--feedback-border);
+    border-radius: 16px;
+}
+
+.feedback-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+#feedbackText {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    flex: 1;
+}
+
+/* ============================================================
+   LAPS SECTION
+   ============================================================ */
+.laps-section {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 560px;
+}
+
+.laps-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.laps-count-badge {
+    background: var(--accent-gradient);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    min-width: 28px;
+    text-align: center;
+}
+
+#clearLapsBtn {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: 10px;
+}
+
+.laps-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.summary-stat {
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 8px 10px;
+    text-align: center;
+}
+
+.summary-stat-label {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+}
+
+.summary-stat-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ---- Lap List ---- */
+#lapList {
+    list-style: none;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    padding-right: 4px;
+}
+
+#lapList::-webkit-scrollbar {
+    width: 4px;
+}
+
+#lapList::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 4px;
+}
+
+#lapList::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+}
+
+/* ---- Lap Empty State ---- */
+.laps-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.laps-empty-icon {
+    font-size: 2.5rem;
+    opacity: 0.5;
+}
+
+.laps-empty-text {
+    font-size: 0.85rem;
+}
+
+/* ---- Lap Card ---- */
+.lap-card {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    cursor: default;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.lap-card.lap-fastest {
+    background: var(--lap-fastest);
+    border-color: var(--accent-3);
+}
+
+.lap-card.lap-slowest {
+    background: var(--lap-slowest);
+    border-color: var(--accent-2);
+}
+
+.lap-card.lap-normal {
+    background: var(--lap-normal);
+}
+
+.lap-card:hover {
+    transform: translateX(-4px);
+    box-shadow: 4px 0 0 0 var(--accent-1);
+}
+
+.lap-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.lap-label-editable {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    cursor: text;
+    font-family: 'Outfit', sans-serif;
+    caret-color: var(--accent-1);
+    padding: 2px 4px;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.lap-label-editable:focus {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.lap-times {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.lap-time-main {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.lap-time-diff {
+    font-size: 0.68rem;
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 1px 6px;
+}
+
+.lap-time-diff.faster {
+    color: var(--accent-3);
+}
+
+.lap-time-diff.slower {
+    color: var(--accent-2);
+}
+
+.lap-time-diff.same {
+    color: var(--text-muted);
+}
+
+.lap-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.badge-fastest {
+    background: var(--accent-3);
+    color: #000;
+}
+
+.badge-slowest {
+    background: var(--accent-2);
+    color: #fff;
+}
+
+/* ============================================================
+   ANALYTICS SECTION
+   ============================================================ */
+.analytics-section {
+    padding: 24px;
+}
+
+.analytics-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.analytics-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+@media (min-width: 600px) {
+    .analytics-stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.stat-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--accent-1);
+    transform: translateY(-2px);
+}
+
+.stat-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.stat-sub {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+
+.stat-icon {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+/* Chart canvas */
+#analyticsChart {
+    width: 100% !important;
+    height: 160px !important;
+    border-radius: 12px;
+    display: block;
+}
+
+/* ============================================================
+   KEYBOARD SHORTCUTS MODAL
+   ============================================================ */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal {
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 28px 24px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+.modal-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.shortcut-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+}
+
+.shortcut-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.shortcut-label {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.key-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: var(--btn-neutral-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 4px 10px;
+    color: var(--accent-1);
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   HISTORY PANEL (drawer-style)
+   ============================================================ */
+.history-drawer {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(400px, 95vw);
+    z-index: 200;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--glass-border);
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.4);
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    padding: 24px 20px;
+    overflow-y: auto;
+}
+
+.history-drawer.open {
+    display: flex;
+    transform: translateX(0);
+}
+
+.history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.history-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+}
+
+#historyList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-entry {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.history-entry:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-1);
+}
+
+.history-entry-date {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.history-entry-time {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.history-entry-laps {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 3px;
+}
+
+/* ============================================================
+   TOAST NOTIFICATIONS
+   ============================================================ */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.toast {
+    background: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 12px 18px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: feedbackIn 0.3s ease both;
+    pointer-events: all;
+    max-width: 300px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 8px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    border-top: 1px solid var(--glass-border);
+    gap: 6px;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.footer-badge {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loadingScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    transition: opacity 0.5s ease;
+}
+
+.load-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.load-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-1);
+    animation: loadDot 1.2s infinite ease-in-out;
+}
+
+.load-dot:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.load-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.load-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* ============================================================
+   RESPONSIVE OVERRIDES
+   ============================================================ */
+@media (max-width: 480px) {
+    .controls-grid {
+        gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-danger,
+    .btn-neutral {
+        padding: 12px 18px;
+        font-size: 0.85rem;
+    }
+
+    .analytics-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .modal {
+        padding: 20px 16px;
+    }
+}
+
+/* ============================================================
+   NEON THEME SPECIAL EFFECTS
+   ============================================================ */
+[data-theme="neon"] .btn-primary {
+    box-shadow: 0 0 20px rgba(0, 200, 255, 0.5), var(--btn-primary-shadow);
+}
+
+[data-theme="neon"] .btn-primary:hover {
+    box-shadow: 0 0 40px rgba(0, 200, 255, 0.7), var(--btn-primary-shadow);
+}
+
+[data-theme="neon"] .brand-text,
+[data-theme="neon"] .section-title {
+    animation: neonFlicker 5s infinite;
+}
+
+[data-theme="neon"] .glass-card {
+    box-shadow: 0 8px 32px rgba(0, 200, 255, 0.1), inset 0 1px 0 rgba(0, 200, 255, 0.1);
+}
+
+[data-theme="neon"] .lap-card.lap-fastest {
+    box-shadow: 0 0 12px rgba(0, 255, 157, 0.2);
+}
+
+[data-theme="neon"] .lap-card.lap-slowest {
+    box-shadow: 0 0 12px rgba(191, 0, 255, 0.2);
+}
+
+/* ============================================================
+   SCROLLBAR GLOBAL
+   ============================================================ */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 6px;
+}

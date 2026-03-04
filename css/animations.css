@@ -1,0 +1,253 @@
+/* ============================================================
+   ANIMATIONS & KEYFRAMES
+   ============================================================ */
+
+/* ---- Background gradient morph ---- */
+@keyframes bgMorph {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ---- Floating pulse for dial glow ---- */
+@keyframes dialGlow {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 18px var(--timer-glow));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 38px var(--timer-glow));
+    }
+}
+
+/* ---- Rotating halo ring ---- */
+@keyframes haloSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---- Counter halo spin ---- */
+@keyframes haloSpinReverse {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+/* ---- Tick marker pulse when running ---- */
+@keyframes tickPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* ---- Lap card enter ---- */
+@keyframes lapSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* ---- Button ripple ---- */
+@keyframes rippleExpand {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ---- Countdown blink on reset ---- */
+@keyframes timerBlink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.25;
+    }
+}
+
+/* ---- Feedback bar slide in ---- */
+@keyframes feedbackIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---- Number flip ---- */
+@keyframes digitFlip {
+    0% {
+        transform: rotateX(0deg);
+    }
+
+    50% {
+        transform: rotateX(-90deg);
+    }
+
+    100% {
+        transform: rotateX(0deg);
+    }
+}
+
+/* ---- Neon flicker (neon theme only) ---- */
+@keyframes neonFlicker {
+
+    0%,
+    19%,
+    21%,
+    23%,
+    25%,
+    54%,
+    56%,
+    100% {
+        opacity: 1;
+    }
+
+    20%,
+    24%,
+    55% {
+        opacity: 0.5;
+    }
+}
+
+/* ---- Badge badge bounce ---- */
+@keyframes badgeBounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.2);
+    }
+
+    60% {
+        transform: scale(0.9);
+    }
+}
+
+/* ---- Loading dot ---- */
+@keyframes loadDot {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ---- Particles float handled in JS / canvas ---- */
+
+/* ---- Glow pulse for neon elements ---- */
+@keyframes neonPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px var(--accent-1), 0 0 20px var(--accent-1);
+    }
+
+    50% {
+        box-shadow: 0 0 20px var(--accent-1), 0 0 50px var(--accent-1);
+    }
+}
+
+/* ---- Spin loader ---- */
+@keyframes spinLoader {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---- Voice indicator pulse ---- */
+@keyframes voicePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.35);
+        opacity: 0.7;
+    }
+}
+
+/* ---- Utility classes ---- */
+.anim-lapSlideIn {
+    animation: lapSlideIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.anim-feedbackIn {
+    animation: feedbackIn 0.35s ease both;
+}
+
+.anim-blink {
+    animation: timerBlink 0.6s ease 3;
+}
+
+.anim-voicePulse {
+    animation: voicePulse 1s ease infinite;
+}
+
+.anim-neonFlicker {
+    animation: neonFlicker 3s infinite;
+}
+
+/* ---- Reduced motion overrides ---- */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
